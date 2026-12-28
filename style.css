@@ -253,3 +253,15 @@ footer span{margin-right:auto}
  .box,.item,.skill,aside .box{padding:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.runes{margin:0 0 18px;border:1px solid #496156;background:linear-gradient(145deg,#1d2c29,#191e24 78%)}
+.runes h3{color:#b3ebd8}
+.runes p{margin:12px 0 0}
+.bonus{display:flex;align-items:center;gap:12px;min-height:44px;margin:12px 0;color:var(--ice);font-weight:600}
+.bonus input{flex:0 0 23px}
+.equipped{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-weight:600}
+.equipped select{font:inherit;max-width:100%;background:#101216;color:var(--title);border:1px solid #5d6d72;border-radius:8px;padding:8px;min-height:46px}
+.item .actions+small{margin-top:12px;line-height:1.45}
+.item .actions .alt,.item .actions .cta{white-space:normal;text-align:center}
+.defence .bonus{font-size:.91rem}
+@media(max-width:710px){.equipped select{width:100%}.runes h3{font-size:1.16rem}}

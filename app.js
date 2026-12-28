@@ -48,40 +48,52 @@ $('#art').innerHTML=`<svg viewBox="0 0 540 250" width="100%" height="100%" fill=
  <path fill="#fff0bf" d="M-2-30Q-8-16 3-8L-2-15 6-28 0-42ZM9 19Q13 34 6 46L20 23 23 9 14 21Z"/>
  ${seq(80,i=>`<circle cx="${(i*107)%469-232}" cy="${(i*i*13+i*7)%240-120}" fill="#ffbc64" r="${.5+(i%7)*.16}" opacity="${.17+(i%6)*.12}"/>`)}
  </g></svg>`;
-let state={done:{},step:0,stage:0},mem=true;
+let state={done:{},spare:{},extra:{},step:0,stage:0},mem=true;
 const key='mikul-fire-v1';
 try{const v=JSON.parse(localStorage.getItem(key));if(v?.done)state={...state,...v}}catch{mem=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{mem=false}}
 const start=[
- ['belt','Пояс','Anarchy Twine','100 жизни','32 огня','32 молнии','70 жизни вместо 100','При смене уйдут 28 жизни и 8% огня. Даже с запасным поясом получишь как минимум на 42 жизни, 24% огня и 32% молнии больше. Сохрани хотя бы один Charm Slot на поясе и переставь Grounding Charm. Если есть второе место, добавь Topaz Charm.'],
- ['gloves','Перчатки','Mind Talons','75 жизни','32 огня','32 холода','40 жизни вместо 75','Старые дают всего 12 жизни, но заберут 16% молнии вместе с руной и 4% хаоса. Поэтому сначала надень пояс. Если есть выбор, бери с хаосом.'],
- ['boots','Сапоги','Beetlebite','60 жизни','30 холода','30 молнии','20% скорости вместо 25%','Сейчас 18% скорости и 18% холода. Достань поддержки из Beetle Swarm перед заменой. Само умение уйдёт вместе с сапогами, в этой сборке оно лишнее.','25% скорости'],
- ['ring','Первое кольцо','Beast Turn','60 жизни','25 огня','26 холода','30 жизни вместо 60','Сними Amethyst Ring. Потеряешь 4% огня и холода, 23% молнии и 8% хаоса. При равной цене выбери кольцо с хаосом. Второе пока оставь.','26 молнии'],
- ['ring2','Второе кольцо','Phoenix Knot','60 жизни','25 огня','26 холода','30 жизни вместо 60','Сначала проверь защиту. Если уже 75/75/75 без оберега, оставь Ruby Ring. Иначе купи ещё одно кольцо. Уйдут 7 Dex, 35 жизни, 50 маны, мана за убийство и 9% редкости. Ловкости останется 44, после смены шлема 32.','26 молнии'],
+ ['boots','Сапоги','Beetlebite','60 жизни','30 холода','30 молнии','40 жизни, 24% холода, 24% молнии, 20% скорости','Сейчас 18% скорости и 18% холода. Даже запасной вариант даст 2% скорости, 6% холода и 24% молнии сверху. Перед заменой достань поддержки из Beetle Swarm. Само умение уйдёт вместе с сапогами.','25% скорости'],
+ ['belt','Пояс · можно пропустить','Anarchy Twine','50 жизни','15 огня','15 молнии','Midnight Braid до 3 Ex. От 10% всех стихий, 30 маны. Сначала верни 28 жизни на других вещах, иначе оставь старый пояс.','Редкий за 25 Ex или дешевле даст от 22 жизни, 7% огня и 15% молнии сверх старого. При пустой выдаче не поднимай цену. Запасной пояс нужен только при нехватке маны или сопротивлений. Сохрани минимум одно место под Grounding Charm.'],
+ ['gloves','Перчатки','Mind Talons','75 жизни','32 огня','32 холода','40 жизни, 24% огня и 24% холода','Со старых перчаток уйдут 16% молнии вместе с руной и 4% хаоса. Сначала компенсируй молнию на сапогах или руной в нагруднике. Если есть выбор, бери с хаосом.'],
+ ['ring','Первое кольцо','Beast Turn','60 жизни','25 огня','26 холода','30 жизни, 20% огня, 24% холода и 20% молнии','Сними Amethyst Ring. Потеряешь 4% огня и холода, 23% молнии и 8% хаоса. С запасным кольцом молния может снизиться на 3%. При равной цене выбери кольцо с хаосом. Второе пока оставь.','26 молнии'],
+ ['ring2','Второе кольцо','Phoenix Knot','60 жизни','25 огня','26 холода','30 жизни, 20% огня, 24% холода и 20% молнии','Оставь Ruby Ring, если уже 75/75/75 без оберега. Иначе проверь, хватает ли огня — с запасным вариантом можно потерять 5% огня и 5 жизни. Уйдут 7 Dex, 50 маны, мана за убийство и 9% редкости. Ловкости останется 44, после смены шлема 32.','26 молнии'],
  ['flask','Флакон маны','Aged Transcendent Mana Flask','Ultimate Mana Flask','30% восстановления','без платы жизнью','Без требования к объёму восстановления','Старый флакон отнимает здоровье за 15% восстановленной маны. Если уже выпал Ultimate без этого штрафа, не покупай. Избегай других штрафов к жизни и расходу зарядов.'],
  ['rattle','Скипетр на переход','Rift Song','Rattling Sceptre','+3 к уровню приспешников','145 Spirit','+2 вместо +3','Покупай только если урона мало. Текущий скипетр даёт 155 Spirit, 31 маны, немного холода к атакам союзников, крит, регенерацию и 8% стихий союзникам рядом. На такой же базе останутся бесплатные скелеты. Перед заменой проверь, что в G свободно хотя бы 11 Spirit. Если скоро берёшь Stoic, сэкономь 70 Ex.']
 ];
 const late=[
- ['prism','Щит с 65 уровня','Carrion Call','Prism Guardian','15% всех стихий','50 Spirit','12% всех стихий вместо 15%','Нужен обычный Intricate Crest Shield. Требования — 50 Str и 50 Int. Ориентир по базе около 5 Chaos. Версию Runemastered пропусти. Получишь блок и Spirit, приспешники перестанут копировать твои резисты. Уйдут 25% увеличения их урона, 21% жизни и 22% регенерации твоей маны. Проверь ману мага.'],
+ ['prism','Щит с 65 уровня','Carrion Call','Prism Guardian','15% всех стихий','50 Spirit','12% всех стихий вместо 15%','Нужен обычный Intricate Crest Shield. Требования — 50 Str и 50 Int. По сводке обычный щит стоит около 4,5 Chaos. Бери от 12% всех стихий, если нет дешёвого с 15%. Версию Runemastered пропусти. Получишь блок и Spirit, приспешники перестанут копировать твои резисты. Уйдут 25% увеличения их урона, 21% жизни и 22% регенерации твоей маны. Проверь ману мага.'],
  ['helm','Шлем с уровнями','Leer Cast','+2 к уровню приспешников','60 жизни','140 ES','70 ES вместо 140','Уйдут 12 Dex, 6 Int, 41 жизни, 49 маны и 50% увеличения урона союзников рядом. Бери после шага 4 дерева. Без старого шлема и второго кольца останется 32 Dex и расчётно 140 Int. Проверь поддержку и требования до покупки.'],
  ['stoic','Основной скипетр','Rattling Sceptre','Stoic Sceptre','+4 к уровню приспешников','155 Spirit','+3 вместо +4','Даёт Discipline. Заранее поставь двух Skeletal Cleric, потому что бесплатные воины уйдут. Если уже есть +3 и хватает Spirit, запасной пропусти. За тот же бонус второй раз не плати. Проверь ману и армию в обоих комплектах.'],
- ['robe','Нагрудник последним','Enfolding Dawn','350 ES','30 Spirit','ур. ≤ 74','250 ES вместо 350','Только после щита и награды +40 Spirit. Сними старый мысленно — потеряешь до 70 базового Spirit и 12% всех стихий. На панели до замены нужно хотя бы 73 свободного Spirit и по 87% всех стихий без ограничения капом. Иначе оставь старый. Убрав Enfolding Dawn, вернёшь бонус от Int.']
+ ['robe','Нагрудник последним','Enfolding Dawn','350 ES','30 Spirit','ур. ≤ 74','250 ES вместо 350','Только после щита и награды +40 Spirit. Сними старый мысленно — потеряешь до 70 базового Spirit и 12% всех стихий. На панели до замены нужно хотя бы 73 свободного Spirit и по 87% стихий до ограничения. Если в нём две Greater Rune из первого шага, перед снятием нужно 105% огня, 87% холода и 105% молнии. Можно заранее восполнить потерю на новой броне. Иначе оставь старый. Убрав Enfolding Dawn, вернёшь бонус от Int.']
 ];
-const resDeltas=[[24,0,32],[32,32,-16],[0,12,30],[21,22,3],[0,2,26],[0,0,0],[0,0,0]];
+const resDeltas={
+ belt:[[7,0,15],[2,10,10]],boots:[[0,12,30],[0,6,24]],
+ gloves:[[32,32,-16],[24,24,-16]],ring:[[21,22,3],[16,20,-3]],
+ ring2:[[0,2,26],[-5,0,20]],prism:[[15,15,15],[12,12,12]]
+};
 const linkKey=id=>id==='ring2'?'ring':id;
 const cost=id=>guide.links[linkKey(id)][0];
 const count=items=>items.filter(([id])=>state.done[id]).length;
 function card(row,i){
  let [id,label,old,v1,v2,v3,soft,note,v4]=row;
  const [max,url,spare]=guide.links[linkKey(id)];
- const a=(href,cls,txt)=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${label} · ${txt}, до ${max} Ex, новая вкладка">${txt} ${icon('ext')}</a>`;
+ const a=(href,cls,txt,limit=max)=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${label} · ${txt}, до ${limit} Ex, новая вкладка">${txt} ${icon('ext')}</a>`;
  const chips=[v1,v2,v3,v4].filter(Boolean).map(x=>x.replace(/^(\d+) (огня|холода|молнии)$/, '+$1% $2')).map(x=>`<span class="${x.endsWith('огня')?'red':x.endsWith('холода')?'blue':x.endsWith('молнии')?'yellow':''}">${x}</span>`).join('');
  return `<article class="item" data-row="${id}"><div class="itemtop"><span class="itemicon">${icon(linkKey(id))}</span><div><h3>${i+1}. ${label}</h3><small>Вместо ${old}</small></div><strong class="cost">до ${max} Ex</strong></div>
  <div class="stats">${chips}</div>
  <p>${note}</p>
- <div class="actions">${a(url,'cta','На трейд')}${a(spare,'alt','Если пусто')}<label><input type="checkbox" data-done="${id}">Надето</label></div><small>Запасной поиск · ${soft}</small></article>`
+ <div class="actions">${a(url,'cta',id==='belt'?'Редкий · до 25 Ex':'На трейд')}${a(spare,'alt',id==='belt'?'Midnight Braid · до 3 Ex':'Если пусто',id==='belt'?3:max)}${!resDeltas[id]?'<label><input type="checkbox" data-done="'+id+'">Надето</label>':''}</div>
+ <small>Запасной поиск · ${soft}</small>
+ ${resDeltas[id]?`<label class="equipped">Надето <select data-worn="${id}" aria-label="${label} · надето"><option value="old">Оставил старое</option><option value="main">${id==='belt'?'Редкий пояс':'Основной вариант'}</option><option value="spare">${id==='belt'?'Midnight Braid':'Запасной вариант'}</option></select></label>`:''}</article>`
 }
-const pct=(arr,i)=>arr.reduce((a,[id],j)=>a+(state.done[id]?resDeltas[j][i]:0),[-1,8,1][i]);
+function pct(i){
+ let x=[-1,8,1][i]+(state.extra.tattoos?5:0);
+ for(const [id,ds] of Object.entries(resDeltas))if(state.done[id])x+=ds[state.spare[id]?1:0][i];
+ if(state.done.robe)x-=12;
+ else if(state.extra.runes&&i!==1)x+=18;
+ return x
+}
 function meter(rows,title,total){
  const n=count(rows), pending=rows.reduce((a,[id])=>a+(state.done[id]?0:cost(id)),0);
  return `<div class="box progress"><div class="tally"><b>${title}</b><strong data-counter>${n} из ${rows.length}</strong></div>
@@ -89,19 +101,30 @@ function meter(rows,title,total){
  <p>На оставшиеся вещи <b>до ${pending} Ex</b></p><small>Весь список · ${total} Ex. Отмечай только надетое. Деньги не списываются.</small></div>`
 }
 function update(){
+ $$('[data-worn]').forEach(el=>{const id=el.dataset.worn;el.value=state.done[id]?(state.spare[id]?'spare':'main'):'old';el.closest('article').classList.toggle('done',!!state.done[id])});
+ $$('[data-extra]').forEach(el=>{el.checked=!!state.extra[el.dataset.extra]});
  $$('[data-done]').forEach(el=>{el.checked=!!state.done[el.dataset.done];el.closest('article').classList.toggle('done',el.checked)});
- const res=['Огонь','Холод','Молния'].map((l,i)=>`<div class="res"><span>${l}</span><b>${pct(start,i)}%</b><div class="bar"><div style="width:${Math.min(100,Math.max(0,pct(start,i)*100/75))}%"></div></div></div>`).join('');
+ const res=['Огонь','Холод','Молния'].map((l,i)=>`<div class="res"><span>${l}</span><b>${pct(i)}%</b><div class="bar"><div style="width:${Math.min(100,Math.max(0,pct(i)*100/75))}%"></div></div></div>`).join('');
  $('#nowSide').innerHTML=`<div class="box defence"><p class="eyebrow">Оценка на картах</p><h3>Стихии без оберега</h3><div class="resgrid">${res}</div>
- <p>С пятью заменами <strong>76 / 76 / 76%</strong> до ограничения в 75%. Татуировки сверху.</p>
+ <p aria-live="polite">${[0,1,2].every(i=>pct(i)>=75)?'<strong>По расчёту все стихии закрыты.</strong> Проверь в C.':'До 75% не хватает<br><strong>'+['огонь','холод','молния'].map((name,i)=>pct(i)<75?name+' '+(75-pct(i))+'%':'').filter(Boolean).join(' · ')+'</strong>'}</p>
+ <p>${state.done.robe?'Нагрудник заменён, его 12% и руны исключены.':state.extra.runes?'Две руны учтены.':'Две руны пока не учтены.'} ${state.extra.tattoos?'Татуировки учтены.':'Татуировки пока не учтены.'} ${state.done.prism?'Щит учтён.':''}</p>
+ <p>${state.done.belt?(state.spare.belt?'Midnight Braid учтён по 10%.':'Редкий пояс учтён по 15% огня и молнии.'):'В расчёте старый пояс.'}</p>
  <details><summary>Как посчитано</summary><div class="inside"><p>В профиле 9 / 18 / 36% при штрафе −50%. Из молнии вычтено 25% от временного Topaz Charm. Для запаса заложено ещё −10% к каждой стихии на картах.</p>
- <p>Индикаторы показывают минимумы по отмеченным заменам, включая потери старых вещей. Не отмечай пропущенную замену как надетую, если сверяешь расчёт. В игре верь панели C без временных эффектов. Хаос может упасть с 12% до 0%. Добирай на свободных свойствах.</p></div></details></div>
+ <p>Индикаторы показывают минимумы по отмеченным заменам, включая потери старых вещей. Учитываются руны и татуировки, которые ты отметил, и щит из раздела «74–78». Для новой брони сопротивления считаются нулевыми. Не отмечай пропущенную замену как надетую, если сверяешь расчёт. В игре верь панели C без временных эффектов. Хаос может упасть с 12% до 0%. Добирай на свободных свойствах.</p></div></details></div>
  ${meter(start,'Первая закупка',245)}<div class="box hint"><b>Проверь перед оплатой</b><p>Instant Buyout · Открывай ссылки вручную. Цены — потолки в Exalted Orb Equivalent. Наличие лотов не проверено.</p><p>Осмотри требования и сравни C и G в обоих Weapon Sets. Во втором на снимке нет оружия. Держи армию на I и не переключайся на пустой II. Проверь привязку при смене скипетра.</p><a href="#money">Что продать в сундуке →</a></div>`;
- $('#lateSide').innerHTML=meter(late,'Вторая закупка',800)+`<div class="box"><p class="eyebrow">Запас · 3 Divine</p><h3>≈ 1 039 Ex</h3><p class="tally"><span>Вещи</span><b>800 Ex</b></p><p class="tally"><span>Пятое гнездо</span><b>120 Ex</b></p><p class="tally"><span>Резерв</span><strong>≈ 119 Ex</strong></p><p>Сначала щит и шлем. Если хватает на всё, купи один Perfect Jeweller’s Orb для проверенного Vaal Guard с четырьмя гнёздами. Ориентир около 112 Ex.</p></div>
+ $('#lateSide').innerHTML=meter(late,'Вторая закупка',800)+`<div class="box"><p class="eyebrow">Запас · 3 Divine</p><h3>≈ 1 035 Ex</h3><p class="tally"><span>Вещи</span><b>800 Ex</b></p><p class="tally"><span>Пятое гнездо</span><b>120 Ex</b></p><p class="tally"><span>Резерв</span><strong>≈ 115 Ex</strong></p><p>Сначала щит и шлем. Если хватает на всё, купи один Perfect Jeweller’s Orb для проверенного Vaal Guard с четырьмя гнёздами. Ориентир около 113 Ex.</p></div>
  <div class="box"><b>Проверка после каждой замены</b><p>На панели C проверь 75% каждой стихии. В G проверь мага, гончую и число спектров. Не продавай старую вещь, пока новая сборка не работает. Все ссылки — поиск с лимитом, без проверки наличия.</p></div>`;
 }
 $('#startItems').innerHTML=start.map(card).join('');
 $('#lateItems').innerHTML=late.map(card).join('');
-document.addEventListener('change',e=>{let el=e.target;if(el.dataset.done){state.done[el.dataset.done]=el.checked;save();update()}});
+document.addEventListener('change',e=>{
+ const el=e.target,{worn,extra,done}=el.dataset;
+ if(worn){state.done[worn]=el.value!=='old';state.spare[worn]=el.value==='spare'}
+ else if(extra)state.extra[extra]=el.checked;
+ else if(done)state.done[done]=el.checked;
+ else return;
+ save();update()
+});
 update();
 const sets=[
  ['Demon Magus','Fireball|Living Bomb|Firestorm','Fireball|Living Bomb|Firestorm|Rapid Casting II','Living Bomb|Fireball|Firestorm|Rapid Casting II|Loyalty','От восхождения. Первые три — активные заклинания. Заполняй только открытые гнёзда.'],
@@ -199,14 +222,14 @@ $$('[data-step]').forEach((b,i)=>b.onclick=()=>{overview=false;step(i);$('#mapca
 $('#wallet').innerHTML=`<h3>Сколько ещё копить</h3><p>Введи, что осталось <b>после</b> старта. Расчёт по курсу на 28 декабря, без учёта комиссии золотом.</p>
 <div class="fields">${num('div','Divine',3,10000)}${num('chaos','Chaos',0,100000)}${num('ex','Exalted',0,1000000)}</div><div id="walletResult" aria-live="polite"></div>`;
 function wallet(){
- let funds=Math.round(346.3*read('div')+346.3/21.18*read('chaos')+read('ex')),goal=1039;
+ let funds=Math.round(345.1*read('div')+345.1/20.74*read('chaos')+read('ex')),goal=1035;
  $('#walletResult').innerHTML=`<strong>≈ ${funds} Ex</strong> · ${funds>=goal?'На всю вторую закупку и резерв хватает.':'До цели в 3 Divine ещё ≈ '+(goal-funds)+' Ex.'}`
 }
 $$('#wallet input').forEach(e=>e.oninput=wallet);wallet();
 const eco='https://poe.ninja/poe2/economy/conquerorsofwraeclast/';
-$('#sources').innerHTML=`<p>28 декабря 2026, около 13:31 по Киеву. 1 Divine ≈ 346,3 Exalted ≈ 21,18 Chaos. 1 Chaos ≈ 16,35 Exalted. В ссылках указан максимум в эквиваленте Exalted, валюта лота может отличаться. Открывай сам и проверь цену перед оплатой.</p>
-<p>Для редких вещей заданы пределы расходов. Это не оценка конкретных лотов. Сводки уникальных предметов не учитывают точные свойства. Снимок 62-го уровня около 13:13 по Киеву. При проверке в 13:50 обе отметки poe.ninja (Last fetched from API и changes detected) показывали 37 минут назад. Доступен только Live, кнопки обновления нет. Импорт файлов и работа сборки в игре не проверены.</p><div class="references">${[
- ['Валюта',eco+'currency'],['Камни',eco+'uncut-gems'],['Обычный Prism Guardian',eco+'unique-armours/prism-guardian-intricate-crest-shield'],['Самоцветы',eco+'unique-jewels'],['Материалы','https://poe2economy.com/economy/conquerors-of-wraeclast/forgemarks/'],
+$('#sources').innerHTML=`<p>28 декабря 2026, около 14:12 по Киеву. 1 Divine ≈ 345,1 Exalted ≈ 20,74 Chaos. 1 Chaos ≈ 16,64 Exalted. В ссылках указан максимум в эквиваленте Exalted, валюта лота может отличаться. Открывай сам и проверь цену перед оплатой.</p>
+<p>На 14:13 по Киеву по сводке poe.ninja для Midnight Braid на базе Linen Belt ориентир около 1 Ex по всем вариантам. Это не число доступных сейчас лотов. Для редких вещей заданы пределы расходов. Это не оценка конкретных лотов. Сводки уникальных предметов не учитывают точные свойства. Снимок 62-го уровня около 13:13 по Киеву. При проверке в 14:14 обе отметки poe.ninja (Last fetched from API и changes detected) показывали «1 час назад». Доступен только Live, кнопки обновления нет. Импорт файлов и работа сборки в игре не проверены.</p><div class="references">${[
+ ['Руны · эффекты','https://poe2db.tw/us/Rune'],['Руны · цены',eco+'runes'],['Midnight Braid',eco+'unique-accessories/midnight-braid-linen-belt'],['Валюта',eco+'currency'],['Камни',eco+'uncut-gems'],['Обычный Prism Guardian',eco+'unique-armours/prism-guardian-intricate-crest-shield'],['Самоцветы',eco+'unique-jewels'],['Материалы','https://poe2economy.com/economy/conquerors-of-wraeclast/forgemarks/'],
  ['Прокачка AaronActionRPG','https://mobalytics.gg/poe-2/builds/aaron-action-rpg-minion-infernalist-levelling'],['Награды кампании','https://aelegionbuilds.com/tools/permanent-buffs/'],['Дерево PoB 1.0','https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/dev/src/TreeData/1_0'],['Build Planner · GGG','https://www.pathofexile.com/developer/docs/game#build-planner'],...['Demon Magus','Raging Spirits','Vaal Guard','Blasphemy','Prism Guardian','Topaz Charm','Skeletal Cleric','Pain Offering'].map(n=>[n,'https://poe2db.tw/us/'+n.replaceAll(' ','_')])
 ].map(([n,u])=>`<a target="_blank" rel="noreferrer" href="${u}">${n} ↗</a>`).join('')}</div>`;
 function view(jump){
