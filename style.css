@@ -265,3 +265,82 @@ footer span{margin-right:auto}
 .item .actions .alt,.item .actions .cta{white-space:normal;text-align:center}
 .defence .bonus{font-size:.91rem}
 @media(max-width:710px){.equipped select{width:100%}.runes h3{font-size:1.16rem}}
+
+/* Alternatives are usable from a single slot and from the shared preview. */
+.rescue{margin:0 0 18px;border:1px solid #9e7744;background:linear-gradient(110deg,#33271e,#231e1c 60%)}
+.rescue>summary{font-size:1.11rem;color:#ffe1a8}
+.rescue>summary small,.fallback summary small{display:block;font-size:.94rem;color:#e3ddd1}
+.rescue h3{margin:25px 0 10px}
+.slotLinks,.directions,.nameplate,.totals{display:flex;align-items:center;flex-wrap:wrap;gap:9px 15px}
+.slotLinks{gap:8px;margin-top:17px}
+.slotLinks a{display:inline-flex;align-items:center;min-height:43px;padding:7px 12px;border:1px solid #806243;color:#ffe1b3;border-radius:9px;background:#35291f;font-size:.93rem;font-weight:600}
+.slotLinks a:hover{background:#4d3926}
+.directions,.nameplate{justify-content:space-between}
+.directions{margin:15px 0 0;font-size:.97rem;font-weight:600}
+.directions a{padding:5px 0}
+.nameplate{gap:5px 10px}
+.nameplate b{color:var(--title);font-size:1.05rem}
+.nameplate small,.basic>small{font-size:.9rem}
+.basic>small{display:block;margin:3px 0}
+.prep,.forecast,.kitEntry,.keep{padding:18px 19px;border-radius:12px;border:1px solid #514b42;background:#1e2024;margin-top:17px}
+.kitEntry{border-color:#65523f;background:linear-gradient(130deg,#282824,#1a1c21 92%)}
+.kitEntry.done{border-color:#589581}
+.prep .bonus,.fallback .bonus{font-size:.97rem}
+.forecast,.keep{border-color:#395e53;background:#192b29}
+.forecast>b,.keep>b{color:#a5ead4}
+.keep p,.item .keep p,.item .basic p,.basic p,.prep p{margin:8px 0 0}
+.extraLink{margin-top:15px;color:#fbe2ba;border-color:#936f48;background:#35291f;text-align:center}
+.extraLink:hover{background:#483626;border-color:#dbaa6f}
+.extraLink .ico{flex:none}
+.fallback{margin:16px 0 0;background:#222425;border-color:#565249}
+.fallback summary{color:#ffd396;font-size:1rem;padding:14px 17px}
+.fallback[open]{background:#202329;border-color:#967043}
+.fallback .inside{padding:0 17px 18px}
+.fallback .inside>p:first-child{margin:3px 0 0}
+.fallback .basic{margin-top:16px;border-top:1px solid #4e525b;padding-top:17px}
+.fallback .inside>p+a:not(.extraLink){display:inline-block;margin-top:10px}
+.readback{margin-top:14px}
+.item:not(.done):not(:has(.fallback[open])) .readback{display:none}
+.totals{font-variant-numeric:tabular-nums;gap:4px 16px;font-size:.94rem;margin:6px 0}
+.totals span{white-space:nowrap}
+.totals span:nth-child(1) b{color:#ffab94}
+.totals span:nth-child(2) b{color:#a0d9ff}
+.totals span:nth-child(3) b{color:#ffe095}
+.forecast .totals{font-size:1.07rem;margin:10px 0}
+.item:focus,#runes:focus{outline:none}
+.item:focus-visible,#runes:focus-visible{outline:2px solid var(--ice)}
+#prismRune[hidden]{display:none}
+#now .rescue{order:-4}
+@media(max-width:710px){
+ .rescue>summary{font-size:1rem}
+ .kitEntry,.prep,.forecast,.keep,.fallback summary{padding:13px}
+ .fallback .inside{padding:0 13px 14px}
+ .extraLink{width:100%;padding:9px}
+ .directions{gap:7px 19px}
+ .totals,.forecast .totals{gap:6px 16px;font-size:.94rem}
+ .equipped select{font-size:.93rem;min-width:0}
+ .nameplate b{line-height:1.32}
+ .fallback .stats>span,.kitEntry .stats>span{font-size:.89rem}
+}
+@media(max-width:400px){
+ .rescue .inside{padding:0 12px 14px}
+ .kitEntry,.prep,.forecast,.keep{padding:12px}
+ .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .totals span{display:grid;gap:1px}
+ .totals b{font-size:1.08rem}
+ .fallback .directions a{font-size:.93rem}
+}
+
+.oldBootLink{display:block;margin-top:13px;font-weight:600}
+.oldBoots{border-color:#997347;background:#27231f}
+.oldBoots summary{color:#ffcf8e}
+.caution{border-left:3px solid #f2ab76;padding-left:12px;color:#ffe2c7}
+.preview{margin-top:14px;padding:6px 0 0}
+.preview small{color:#eadbc3}
+#oldRing.done select,.ratings select{border-color:#63a293}
+#oldRing .equipped select{min-width:0}
+@media(min-width:951px) and (max-height:789px){
+ #nowSide,#lateSide{position:sticky;top:calc(var(--nav) + 16px)}
+}
+.forecast .pendingGear{margin:10px 0 0;color:#fff0cc;font-size:.93rem}
+.forecast .pendingGear a{display:inline-block;font-weight:650}

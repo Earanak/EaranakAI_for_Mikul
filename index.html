@@ -10,9 +10,9 @@
 <title>Армия огня · Микуль — Инферналист, 62–78</title>
 <meta name="description" content="Path of Exile 2 • Инферналист после кампании. Покупки с лимитами, умения, карта пассивок и план накоплений для Микуля.">
 <link rel="icon" href="seal.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=fef34f502dbc">
-<script defer src="guide.js?v=6649a956c0fa"></script>
-<script defer src="app.js?v=696bf0d817dc"></script>
+<link rel="stylesheet" href="style.css?v=e6396964edad">
+<script defer src="guide.js?v=8491b8263ba0"></script>
+<script defer src="app.js?v=11b125bfda92"></script>
 </head>
 <body>
 <a class="skip" href="#guide">К содержанию</a>
@@ -40,8 +40,55 @@
   <div>
    <p class="eyebrow">Первые карты <button class="jump" data-jump="startItems">К покупкам ↓</button></p>
    <h2 id="now-title">Сначала закрой сопротивления</h2>
-   <p class="lead"><b>Если пояса нет, оставь свой.</b> Сначала поставь две руны в нагрудник и ищи сапоги. Цель — по 75% огня, холода и молнии без оберегов.</p>
-   <div class="runes box">
+   <p class="lead">Поставь две руны в нагрудник и начни с <a href="#slot-boots">сапог</a>. Если пояса нет, оставь свой. Цель — по 75% огня, холода и молнии без оберегов.</p>
+   <details id="backup" class="rescue">
+    <summary><span class="freeicon" data-icon="pack"></span><span>Обе ссылки пустые?<small>Начни с одного слота или собери четыре замены до 50 Ex</small></span></summary>
+    <div class="inside">
+     <p><b>Не поднимай цену.</b> Если не нашлась одна вещь, открой подсказку под её кнопками. Там есть вариант и без покупки.</p>
+     <div class="slotLinks" aria-label="Нужна одна замена">
+      <a href="#help-boots">Сапоги</a><a href="#help-belt">Пояс</a><a href="#help-gloves">Перчатки</a><a href="#help-ring">Кольцо 1</a><a href="#help-ring2">Кольцо 2</a><a href="#help-flask">Флакон</a><a href="#help-rattle">Скипетр 62+</a><a href="#help-prism">Щит</a><a href="#help-helm">Шлем</a><a href="#help-stoic">Скипетр 74+</a><a href="#help-robe">Броня</a>
+     </div>
+     <h3>Если не нашлось сразу несколько вещей</h3>
+     <p>Оставь оба кольца, пояс, амулет, нагрудник и скипетр. На 62-м уже можно надеть четыре вещи ниже. Бери только то, чего не хватает. Обычные базы, без Runemastered и осквернения. Наличие не проверено.</p>
+     <p><b>До 40 Ex на вещи и до 10 Ex на все руны и гнёзда.</b> По сводке от 28 декабря вместе около 27 Ex. Это часть стартового бюджета. Пропусти переходный скипетр и сбереги 3 Divine.</p>
+     <div class="prep" id="kitPrep" tabindex="-1">
+      <b>Сначала проверь сундук и награды</b>
+      <p>Для всего варианта, включая нагрудник, нужны Greater Desert Rune ×1, Greater Glacial Rune ×2 и Greater Storm Rune ×3. На каждое недостающее гнездо по одной Artificer’s Orb, всего до шести. Считай уже стоящие руны один раз.</p>
+      <p>В <b>Enfolding Dawn</b> поставь Desert и Storm. В каждую вещь ниже — по одной указанной руне. Если гнездо занято другой руной, выбери другой лот. При замене старая руна пропадёт.</p>
+      <label class="bonus"><input type="checkbox" data-extra="runes"> В нагруднике стоят обе Greater Rune</label>
+      <label class="bonus"><input type="checkbox" data-extra="tattoos"> Получил по 5% каждой стихии за три татуировки</label>
+      <div class="directions"><a href="#runes">Где взять руны →</a><a href="#rewards">Где взять татуировки →</a></div>
+     </div>
+     <details class="ratings"><summary>На шлеме или щите больше сопротивлений?</summary><div class="inside">
+      <p>Укажи бонус ко всем трём стихиям без руны. Для примерки и надетых вещей по умолчанию берём минимальные значения.</p>
+      <label class="equipped">Goldrim <select aria-label="Goldrim · все стихии" data-roll="helm"></select></label>
+      <label class="equipped">Window to Paradise <select aria-label="Window to Paradise · все стихии" data-roll="prism"></select></label>
+     </div></details>
+     <div class="forecast" id="kitForecast" aria-live="polite"></div>
+     <p>Со старыми кольцами, поясом и бронёй, шестью рунами и тремя татуировками минимум <b>77 / 86 / 79%</b> до ограничения. Без татуировок — <b>72 / 81 / 74%</b>. Тогда ищи Goldrim с 28% всех стихий или выше, чтобы добрать недостающие 3% огня и 1% молнии.</p>
+     <details class="oldBoots" id="oldBoots"><summary><span>Не нашёл даже Birth of Fury?<small>Оставь свои сапоги и замени первое кольцо</small></span></summary><div class="inside">
+      <p><b>Beetlebite оставь с руной холода.</b> Пояс и второе кольцо тоже оставь. В этом варианте берём Nightscale, Goldrim и Window to Paradise с рунами из списка ниже. В нагруднике по-прежнему нужны Greater Desert и Greater Storm.</p>
+      <p>Вместо Beast Turn ищи кольцо хотя бы с <b>22% огня и 22% молнии</b>. Подойдёт и найденное. Если есть выбор, бери с жизнью и хаосом. Старая пара сапог уже даёт 18% холода, так что ещё одна руна для сапог не нужна.</p>
+      <p class="caution"><b>Сначала учти потери.</b> С кольцом уйдут 8% сопротивления хаосу, с перчатками ещё 4%. Может остаться 0%. Базовой жизни станет на 53 меньше, если на кольце её нет. При частых смертях верни старые вещи.</p>
+      <div id="oldRing"></div>
+      <div class="forecast" id="oldForecast" aria-live="polite"></div>
+      <p>С исходным поясом, бронёй, вторым кольцом, всеми тремя татуировками и пятью новыми рунами минимум <b>75 / 82 / 78%</b> до ограничения. Вместе до 40 Ex за вещи и 10 Ex за материалы.</p>
+      <p>Кольцо не нашлось или не хватает холода? Оставь Beast Turn. Не покупай остальные вещи вслепую. Сначала посмотри расчёт по своим отметкам.</p>
+      <div class="directions"><a href="#kitPrep">Руны и бонусы ↑</a><a href="#kitList">Вещи и руны по слотам ↓</a></div>
+     </div></details>
+     <details><summary>Если нет перчаток или щита</summary><div class="inside">
+      <p><b>Нет Nightscale.</b> Оставь Mind Talons. Если остальные три вещи из комплекта с рунами на месте, обе руны в броне и все три татуировки есть, ищи в сумме от 44% всех стихий на Goldrim и Window. Подойдут, например, 30% и 14%. Проверь расчёт по отметкам.</p>
+      <p><b>Нет Window.</b> Оставь фокус. С 65-го подойдёт <a href="#help-prism">обычный Prism Guardian</a> от 10% всех стихий с отдельной Greater Glacial Rune. Деньги на него заложены во втором этапе.</p>
+     </div></details>
+     <p>Проверь итог в <b>C</b> без оберега. Сверь камни в <b>G</b>. Отмечай только то, что уже надел.</p>
+     <div id="kitList" tabindex="-1"></div>
+     <div class="forecast" id="kitCurrent" aria-live="polite"></div>
+     <p><b>Что теряешь с четырьмя заменами.</b> На минимальных свойствах уйдёт 13 базовой жизни, часть энергетического щита, 4% сопротивления хаосу и бонусы союзников. С исходными кольцами останется минимум 62 Str, 39 Dex и 120 Int. Сохрани старые вещи. Если отключился камень или гибнут приспешники, верни последнюю вещь.</p>
+     <div class="keep"><b>Совсем ничего нет в продаже?</b><p>Оставь старую экипировку. Забери недостающие награды, переставь камни и пока играй в знакомых зонах кампании. Подбирай сапоги от 20% скорости и 18% холода, перчатки с огнём и холодом, кольца с недостающей стихией. До сложных карт проверь 75% каждой стихии в C без оберегов.</p></div>
+     <div class="directions"><a href="#skills">Расставить умения →</a><a href="#slot-boots">К списку покупок →</a></div>
+    </div>
+   </details>
+   <div class="runes box" id="runes" tabindex="-1">
     <h3>Две руны вместо дорогого пояса</h3>
     <p>В <b>Enfolding Dawn</b> нужны два свободных гнезда. Если их нет и вещь не осквернена, добавь недостающие с помощью Artificer’s Orb. Одна сфера на гнездо. Занятые гнёзда не трогай.</p>
     <div class="stats"><span class="red">Greater Desert Rune · +18% огня</span><span class="yellow">Greater Storm Rune · +18% молнии</span></div>
@@ -53,24 +100,24 @@
       <p>Если выбрал запасные предметы, сверяй панель C. Расчёт справа или под заголовком учитывает, какие варианты ты отметил.</p>
     </div></details>
    </div>
-   <details class="free"><summary><span class="freeicon" data-icon="star"></span><span><b>Забери бесплатные бонусы</b><small>+40 Spirit, +5% жизни и три татуировки</small></span></summary>
+   <details class="free" id="rewards"><summary><span class="freeicon" data-icon="star"></span><span><b>Забери бесплатные бонусы</b><small>+40 Spirit, +5% жизни и три татуировки</small></span></summary>
     <div class="inside">
      <p>Эти семь наград не видны на снимке. Сначала сверь их на дереве в игре. Если награда уже есть, просто пропусти.</p>
      <ul>
       <li><strong>Act 5 · Blighted Crypt</strong> — разбей Heart of the Blight, убей Blighted Revulsion и используй Gemcrust Skull. Это ещё 40 Spirit сверх 60 за первые акты.</li>
       <li><strong>Act 5 · The Cisterns</strong> — заверши Restoring the Supply и выпей Mysterious Vial для +5% к максимуму жизни.</li>
-      <li><strong>Act 4 · Halls of the Dead</strong> — пройди три испытания. Выбери Tawhoa для +5% молнии, Tasalio для +5% холода и Ngamahu для +5% огня.</li>
+      <li><strong>Act 4 · Halls of the Dead</strong> — пройди три испытания. Выбери Tawhoa для +5% молнии, Tasalio для +5% холода и Ngamahu для +5% огня. Если уже выбрал атрибуты, пропусти этот пункт и не ставь галочку за все три стихии.</li>
       <li><strong>Act 4 · Eye of Hinekora</strong> — у Navali’s Rest забери +5% к максимуму маны.</li>
       <li><strong>Act 3 · The Venom Crypts</strong> — отнеси яд Servi. Бери 25% ускорения регенерации маны, она нужна магу.</li>
      </ul>
      <label class="bonus"><input type="checkbox" data-extra="tattoos"> Все три татуировки дают по 5% к своей стихии</label><a href="#tree">Ещё проверь до 8 очков пассивок →</a>
     </div>
    </details>
-   <div class="shopintro"><h3>Покупай по порядку</h3><p>На все вещи отведи до 245 Ex, на камни и руны ещё 80 Ex. <b>3 Divine отложи.</b></p><p>Цветные проценты — сопротивления. Поиски ограничены по цене, наличие не проверено. Пусто — открой запасной вариант или пропусти слот. После покупки отметь то, что надел.</p></div>
+   <div class="shopintro"><h3>Покупай по порядку</h3><p>На все вещи отведи до 245 Ex, на камни и руны ещё 80 Ex. <b>3 Divine отложи.</b></p><p>Цветные проценты — сопротивления. Поиски ограничены по цене, наличие не проверено. Если оба поиска пустые, раскрой подсказку прямо под кнопками. Отметь в списке только то, что надел.</p></div>
    <div class="shopping" id="startItems" tabindex="-1"></div>
    <details><summary>Что оставить на персонаже</summary><div class="inside">
     <p><strong>Enfolding Dawn</strong> даёт 100 Spirit и 12% всех стихий. Без него отключится часть армии. <strong>Lament Amulet</strong> даёт +2 к уровню приспешников, +20 ко всем атрибутам, 120 маны и Ravenous Swarm. Береги оба предмета.</p>
-    <p><strong>Leer Cast</strong> пока полезен союзникам. Оставь его до покупки шлема с +2. <strong>Carrion Call</strong> смени на щит после 65 уровня. <strong>Rift Song</strong> можно носить до второго этапа.</p>
+    <p><strong>Leer Cast</strong> и <strong>Carrion Call</strong> полезны союзникам. Сохрани их, если хватает сопротивлений. При нехватке защиты можно временно надеть <a href="#backup">Goldrim и Window to Paradise</a>. <strong>Rift Song</strong> можно носить до второго этапа.</p>
     <p>Флакон жизни и Grounding Charm оставь. Надень лучшую найденную Ultimate Life Flask, если она восстанавливает больше и не отнимает ману. Topaz Charm полезен, но его бонус временный.</p>
    </div></details>
    <a class="next" href="#skills">Дальше — расставь умения <span>→</span></a>
@@ -98,7 +145,7 @@
    <p class="muted">Выбери этап. Для двух гнёзд бери первые два камня, для трёх — первые три. Огненные заклинания и проклятия — обычные Skill Gems, их вставляют внутрь другого умения.</p>
    <div class="switch" id="gemSwitch" tabindex="-1" aria-label="Вариант связок"><button data-set="0" aria-pressed="true">Сейчас</button><button data-set="1" aria-pressed="false">74–78</button><button data-set="2" aria-pressed="false">У автора</button></div>
    <p id="gemTip" class="notice"></p>
-   <details><summary>Какой ранг Uncut Support Gem нужен</summary><div class="inside"><p>Это минимальные ранги заготовок для выбранного набора. Сначала переставь свои поддержки. Для двух умений с одинаковой поддержкой нужны две копии.</p><div id="cutList"></div><p>По сводке на 28 декабря, заготовки III, IV и V стоили примерно 3,7, 4,9 и 6,6 Ex за штуку. Не выходи за 80 Ex на все камни.</p></div></details>
+   <details><summary>Какой ранг Uncut Support Gem нужен</summary><div class="inside"><p>Это минимальные ранги заготовок для выбранного набора. Сначала переставь свои поддержки. Для двух умений с одинаковой поддержкой нужны две копии.</p><div id="cutList"></div><p>По сводке на 28 декабря, заготовки III, IV и V стоили примерно 3,3, 4,5 и 6,8 Ex за штуку. Не выходи за 80 Ex на все камни.</p></div></details>
    <div id="gems"></div>
    <a class="next" href="#tree">Дальше — пассивки <span>→</span></a>
   </div>
@@ -114,7 +161,7 @@
    <div id="spirit" class="box"></div>
    <details><summary>Какие камни вырезать</summary><div class="inside">
     <p><b>Uncut Skill Gem</b> — Fireball и Living Bomb от 3, Firestorm от 11, Bind Spectre и обе порчи от 7, Skeletal Cleric от 13. Для мага хватит недорогих заклинаний, начни с 11–13. Их ману платишь ты.</p>
-    <p><b>Uncut Spirit Gem</b> — Raging Spirits от 4, Blasphemy от 8. На старте подойдут 13-е. По сводке на 28 декабря одна заготовка 13-го стоила около 6,5 Ex, а 14-го — около 82 Ex. Бери 13-е или используй свои. Ravenous Swarm уже доступен.</p>
+    <p><b>Uncut Spirit Gem</b> — Raging Spirits от 4, Blasphemy от 8. На старте подойдут 13-е. По сводке на 28 декабря одна заготовка 13-го стоила около 7 Ex, а 14-го — около 86 Ex. Бери 13-е или используй свои. Ravenous Swarm уже доступен.</p>
     <p><b>Uncut Support Gem</b> — остальное. Цифры I–III в имени поддержки и уровень заготовки — разные вещи. Для Ignite III и Heft нужна заготовка V. Сначала используй имеющиеся камни. Для повторов нужны отдельные копии.</p>
     <p>На 62-м уровне обычные активные камни до 14-го (103 Int). Потом 15-й при 64 / 113 Int, 16-й при 66 / 116, 17-й при 72 / 126 и 18-й при 78 / 137. Бонусы от вещей прибавляются сверху.</p>
    </div></details>
@@ -151,8 +198,8 @@
 <section id="later" hidden aria-labelledby="later-title">
  <div class="split"><div>
   <p class="eyebrow">Вторая закупка · 74–78</p><h2 id="later-title">Больше уровней приспешников</h2>
-  <p class="lead">Сохрани 3 Divine. Щит можно взять уже с 65-го из этого запаса. Остальное покупай в этом порядке после проверки защиты и требований камней.</p>
-  <div class="shopping" id="lateItems"></div>
+  <p class="lead">Сохрани 3 Divine. Щит можно взять уже с 65-го из этого запаса. Остальное покупай в этом порядке после проверки защиты и требований камней. Если не видишь лотов, загляни в «Обе ссылки пустые?» под кнопками.</p>
+  <div class="shopping" id="lateItems" tabindex="-1"></div>
   <details><summary>Почему не весь комплект из гайда</summary><div class="inside">
    <p>Автор показывает армию с 605 Spirit. Это ориентир для поздней игры. Дорогие Grand Spectrum отложи до следующей закупки. Prism of Belief ценен здесь только с бонусом к нужному умению.</p>
    <p>Не ищи сейчас идеальные Golden Obi и Vitalic Ring, амулет с +2 у тебя уже есть. Уровни приспешников, 75% стихий и работающая армия важнее. Дальше добавляй сопротивление хаосу на заменах, сохраняя остальные три.</p>
@@ -165,22 +212,22 @@
  <p class="lead">Если держаться этих лимитов, копить с нуля не придётся. 3 Divine отложи целиком. Первая закупка укладывается в 26 Chaos и 80 Exalted.</p>
  <div class="halves">
   <div class="box"><h3>Сколько отложить</h3>
-   <p class="tally"><span>3 Divine + 26 Chaos + 80 Ex</span><strong>≈ 1 548 Ex</strong></p>
+   <p class="tally"><span>3 Divine + 26 Chaos + 80 Ex</span><strong>≈ 1 559 Ex</strong></p>
    <p class="tally"><span>Сейчас · вещи и флакон</span><b>245 Ex</b></p>
    <p class="tally"><span>Камни, руны и мелочи</span><b>80 Ex</b></p>
    <p class="tally"><span>Всего на старт</span><strong>325 Ex</strong></p>
-   <p>80 Ex уже есть. Если расход дойдёт до потолка, понадобится ещё около 15 Chaos. Меняй понемногу, оставь золото на покупки.</p>
-   <p class="tally"><span>После старта</span><strong>≈ 1 223 Ex</strong></p>
+   <p>На <a href="#backup">временные замены</a> до 40 Ex из первых 245 и до 10 Ex из 80 на материалы. Не прибавляй их сверху. 80 Ex уже есть. Если расход дойдёт до потолка, понадобится ещё около 15 Chaos. Меняй понемногу, оставь золото на покупки.</p>
+   <p class="tally"><span>После старта</span><strong>≈ 1 234 Ex</strong></p>
    <p class="tally"><span>Вторая закупка</span><b>800 Ex</b></p>
    <p class="tally"><span>Пятое гнездо · по желанию</span><b>до 120 Ex</b></p>
-   <p class="tally"><span>Останется с гнездом</span><strong>≈ 303 Ex</strong></p>
+   <p class="tally"><span>Останется с гнездом</span><strong>≈ 314 Ex</strong></p>
    <p class="muted">План по максимумам. Суммы округлены, продажи из сундука не учтены. На скрине 81 Ex, считаем заявленные 80.</p>
   </div>
   <div class="box"><h3>Что ещё есть в сундуке</h3>
    <p><b>Сначала наведи на красный слиток справа от костей.</b> Если это <a href="https://poe2economy.com/economy/conquerors-of-wraeclast/sanguine-iron/" target="_blank" rel="noreferrer">Sanguine Iron ↗</a>, ориентир около 19 Chaos. Проверь полное название. Обычный Crimson Iron в нижнем ряду намного дешевле.</p>
    <p class="tally"><span>Perfect Orb of Augmentation ×1</span><b>≈ 74 Ex</b></p>
-   <p class="tally"><span>Orb of Chance ×5</span><b>≈ 75 Ex</b></p>
-   <p class="tally"><span>Gemcutter’s Prism ×22</span><b>≈ 78 Ex</b></p>
+   <p class="tally"><span>Orb of Chance ×5</span><b>≈ 73 Ex</b></p>
+   <p class="tally"><span>Gemcutter’s Prism ×22</span><b>≈ 80 Ex</b></p>
    <p>Синяя сфера с тремя лицами и меткой III — вторая строка слева, третья ячейка. Сферы качества пригодятся для Raging Spirits и спектров. Оставь их и Jeweller’s Orbs.</p>
    <p class="muted">Иконки без подсказок дают только ориентир. Кольцо в центре нельзя оценить без свойств. Ни один из этих предметов в бюджет не добавлен.</p>
   </div>

@@ -48,80 +48,215 @@ $('#art').innerHTML=`<svg viewBox="0 0 540 250" width="100%" height="100%" fill=
  <path fill="#fff0bf" d="M-2-30Q-8-16 3-8L-2-15 6-28 0-42ZM9 19Q13 34 6 46L20 23 23 9 14 21Z"/>
  ${seq(80,i=>`<circle cx="${(i*107)%469-232}" cy="${(i*i*13+i*7)%240-120}" fill="#ffbc64" r="${.5+(i%7)*.16}" opacity="${.17+(i%6)*.12}"/>`)}
  </g></svg>`;
-let state={done:{},spare:{},extra:{},step:0,stage:0},mem=true;
+let state={done:{},spare:{},choice:{},rolls:{},extra:{},step:0,stage:0},mem=true;
 const key='mikul-fire-v1';
 try{const v=JSON.parse(localStorage.getItem(key));if(v?.done)state={...state,...v}}catch{mem=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{mem=false}}
 const start=[
  ['boots','Сапоги','Beetlebite','60 жизни','30 холода','30 молнии','40 жизни, 24% холода, 24% молнии, 20% скорости','Сейчас 18% скорости и 18% холода. Даже запасной вариант даст 2% скорости, 6% холода и 24% молнии сверху. Перед заменой достань поддержки из Beetle Swarm. Само умение уйдёт вместе с сапогами.','25% скорости'],
- ['belt','Пояс · можно пропустить','Anarchy Twine','50 жизни','15 огня','15 молнии','Midnight Braid до 3 Ex. От 10% всех стихий, 30 маны. Сначала верни 28 жизни на других вещах, иначе оставь старый пояс.','Редкий за 25 Ex или дешевле даст от 22 жизни, 7% огня и 15% молнии сверх старого. При пустой выдаче не поднимай цену. Запасной пояс нужен только при нехватке маны или сопротивлений. Сохрани минимум одно место под Grounding Charm.'],
+ ['belt','Пояс · можно пропустить','Anarchy Twine','50 жизни','15 огня','15 молнии','Midnight Braid до 3 Ex. От 10% всех стихий, 30 маны. Сначала верни 28 жизни на других вещах, иначе оставь старый пояс.','Редкий за 25 Ex или дешевле даст от 22 жизни, 7% огня и 15% молнии сверх старого. При пустой выдаче оставь старый пояс. Запасной пояс нужен только при нехватке маны или сопротивлений. Сохрани минимум одно место под Grounding Charm.'],
  ['gloves','Перчатки','Mind Talons','75 жизни','32 огня','32 холода','40 жизни, 24% огня и 24% холода','Со старых перчаток уйдут 16% молнии вместе с руной и 4% хаоса. Сначала компенсируй молнию на сапогах или руной в нагруднике. Если есть выбор, бери с хаосом.'],
  ['ring','Первое кольцо','Beast Turn','60 жизни','25 огня','26 холода','30 жизни, 20% огня, 24% холода и 20% молнии','Сними Amethyst Ring. Потеряешь 4% огня и холода, 23% молнии и 8% хаоса. С запасным кольцом молния может снизиться на 3%. При равной цене выбери кольцо с хаосом. Второе пока оставь.','26 молнии'],
  ['ring2','Второе кольцо','Phoenix Knot','60 жизни','25 огня','26 холода','30 жизни, 20% огня, 24% холода и 20% молнии','Оставь Ruby Ring, если уже 75/75/75 без оберега. Иначе проверь, хватает ли огня — с запасным вариантом можно потерять 5% огня и 5 жизни. Уйдут 7 Dex, 50 маны, мана за убийство и 9% редкости. Ловкости останется 44, после смены шлема 32.','26 молнии'],
- ['flask','Флакон маны','Aged Transcendent Mana Flask','Ultimate Mana Flask','30% восстановления','без платы жизнью','Без требования к объёму восстановления','Старый флакон отнимает здоровье за 15% восстановленной маны. Если уже выпал Ultimate без этого штрафа, не покупай. Избегай других штрафов к жизни и расходу зарядов.'],
+ ['flask','Флакон маны','Aged Transcendent Mana Flask','Ultimate Mana Flask','30% восстановления','без платы жизнью','Без требования к объёму восстановления','Старый флакон тратит жизнь в размере 15% восстановленной маны. Если уже выпал Ultimate без этого штрафа, не покупай. Избегай других штрафов к жизни и расходу зарядов.'],
  ['rattle','Скипетр на переход','Rift Song','Rattling Sceptre','+3 к уровню приспешников','145 Spirit','+2 вместо +3','Покупай только если урона мало. Текущий скипетр даёт 155 Spirit, 31 маны, немного холода к атакам союзников, крит, регенерацию и 8% стихий союзникам рядом. На такой же базе останутся бесплатные скелеты. Перед заменой проверь, что в G свободно хотя бы 11 Spirit. Если скоро берёшь Stoic, сэкономь 70 Ex.']
 ];
 const late=[
- ['prism','Щит с 65 уровня','Carrion Call','Prism Guardian','15% всех стихий','50 Spirit','12% всех стихий вместо 15%','Нужен обычный Intricate Crest Shield. Требования — 50 Str и 50 Int. По сводке обычный щит стоит около 4,5 Chaos. Бери от 12% всех стихий, если нет дешёвого с 15%. Версию Runemastered пропусти. Получишь блок и Spirit, приспешники перестанут копировать твои резисты. Уйдут 25% увеличения их урона, 21% жизни и 22% регенерации твоей маны. Проверь ману мага.'],
- ['helm','Шлем с уровнями','Leer Cast','+2 к уровню приспешников','60 жизни','140 ES','70 ES вместо 140','Уйдут 12 Dex, 6 Int, 41 жизни, 49 маны и 50% увеличения урона союзников рядом. Бери после шага 4 дерева. Без старого шлема и второго кольца останется 32 Dex и расчётно 140 Int. Проверь поддержку и требования до покупки.'],
+ ['prism','Щит с 65 уровня','Carrion Call','Prism Guardian','15% всех стихий','50 Spirit','12% всех стихий вместо 15%','Нужен обычный Intricate Crest Shield. Требования — 50 Str и 50 Int. По сводке обычный щит стоит около 4,4 Chaos. Ищи от 12% всех стихий. Если на старом щите стоит руна холода, учти потерю 18%. Версию Runemastered пропусти. Получишь блок и Spirit. При снятии фокуса приспешники перестанут копировать твои резисты. Уйдут 25% увеличения их урона, 21% жизни и 22% регенерации твоей маны. Проверь ману мага.'],
+ ['helm','Шлем с уровнями','Leer Cast','+2 к уровню приспешников','60 жизни','140 ES','70 ES вместо 140','При снятии Leer Cast уйдут 12 Dex, 6 Int, 41 жизни, 49 маны и 50% увеличения урона союзников рядом. Если носишь Goldrim, сначала компенсируй его сопротивления. Бери после шага 4 дерева. Без старого шлема и второго кольца останется 32 Dex и расчётно 140 Int. Проверь поддержку и требования до покупки.'],
  ['stoic','Основной скипетр','Rattling Sceptre','Stoic Sceptre','+4 к уровню приспешников','155 Spirit','+3 вместо +4','Даёт Discipline. Заранее поставь двух Skeletal Cleric, потому что бесплатные воины уйдут. Если уже есть +3 и хватает Spirit, запасной пропусти. За тот же бонус второй раз не плати. Проверь ману и армию в обоих комплектах.'],
  ['robe','Нагрудник последним','Enfolding Dawn','350 ES','30 Spirit','ур. ≤ 74','250 ES вместо 350','Только после щита и награды +40 Spirit. Сними старый мысленно — потеряешь до 70 базового Spirit и 12% всех стихий. На панели до замены нужно хотя бы 73 свободного Spirit и по 87% стихий до ограничения. Если в нём две Greater Rune из первого шага, перед снятием нужно 105% огня, 87% холода и 105% молнии. Можно заранее восполнить потерю на новой броне. Иначе оставь старый. Убрав Enfolding Dawn, вернёшь бонус от Int.']
 ];
+// All numbers below compare the entire replacement slot with the level 62 snapshot.
+const basics={
+ boots:['Сапоги','Birth of Fury','Stone Greaves','33 ур. · 45 Str','Glacial','холода','20% скорости, от 40 жизни и 20% огня. С новой руной сохранятся 18% холода. Flamewalker не включай.'],
+ gloves:['Перчатки','Nightscale','Pauascale Gloves','45 ур. · 56 Int','Storm','молнии','От 20% холода и 10 Int. С руной будет 18% молнии вместо 16%. Уйдут 12 жизни, 11 маны и 4% хаоса. Siren’s Scales оставь выключенным.'],
+ helm:['Шлем','Goldrim','Felt Cap','10 ур. · 17 Dex','Storm','молнии','От 25% всех стихий. Если есть выбор, бери с 28% и выше. Без Leer Cast теряешь 12 Dex, 6 Int, 41 жизни, 49 маны и 50% увеличения урона союзников рядом. Проверь камни в G.'],
+ prism:['Щит','Window to Paradise','Barricade Tower Shield','16 ур. · 25 Str','Glacial','холода','От 10% всех стихий и 60 маны. Spirit не добавляет. Вместо фокуса потеряешь его 60 ES, 22% регенерации маны и бонусы приспешникам. Если они часто гибнут, верни фокус.']
+};
+const backup={
+ boots:['Сапоги за 5 Ex или свои','Перед сменой сапог вынь поддержки из Beetle Swarm. Холод на Beetlebite даёт руна, перенести её нельзя. На новых сапогах нужна другая. Молнии на Birth of Fury нет.','Оставь Beetlebite с 18% скорости и 18% холода. Не трогай руну. Находки сравнивай с этими двумя цифрами, молнию пока добери в нагруднике.','belt','Проверить пояс'],
+ belt:['Оставь пояс и поставь руны','В Enfolding Dawn поставь Greater Desert Rune и Greater Storm Rune. Получишь по 18% огня и молнии. Сначала используй своё.','Сохрани Anarchy Twine с 28 жизни и 8% огня. Не повышай лимит. Перчатки и шлем тоже помогут со стихиями.','gloves','К перчаткам'],
+ gloves:['Перчатки за 5 Ex или ещё 8% молнии','Nightscale не даёт огня. Если не хватает именно огня, сначала проверь нагрудник и сапоги.','Оставь Mind Talons. Если в них всё ещё Lesser Storm Rune на 10%, замена на Greater Storm Rune даст 18% вместо 10%. Старая руна пропадёт. Не трать новую, если скоро сменишь перчатки.','ring','К первому кольцу'],
+ ring:['Две стихии вместо трёх','Облегчённый поиск до 15 Ex. От 30 жизни, 15% огня и 23% молнии. Холод не требуется. Бери, только если нужен огонь и без 4% холода останется хотя бы 75%. Уйдут и 8% хаоса.','Оставь Beast Turn. Оно сохраняет 23% молнии и 8% хаоса. Если проседает холод, сначала посмотри перчатки.','ring2','Ко второму кольцу'],
+ ring2:['Сохрани 7 Dex или добери молнию','Только если не хватает молнии, а холода до ограничения уже 99% или больше. За 15 Ex ищем от 25% огня, 20% молнии и 35 жизни. Можно потерять все 24% холода, 7 Dex и 50 маны. Проверь требования.','Оставь Phoenix Knot с 25% огня и 24% холода. Оба исходных кольца можно носить со всем комплектом замен.','flask','К флакону'],
+ flask:['Проверь продавца в городе','Подойдёт найденный или купленный у торговца Ultimate Mana Flask без расхода жизни. Если его нет, подойдёт и Transcendent Mana Flask с 50 уровня за 2 Ex или дешевле. Сравни объём со своими 479 за применение.','Пока носи старый и следи за жизнью. Вынь Rapid Casting II из Demon Magus, если он опустошает ману. Подбирай обычные флаконы без штрафа.','rattle','К скипетру'],
+ rattle:['Сохрани Rift Song и 70 Ex','Лучше сразу оставить Rift Song с 155 Spirit и бесплатными воинами. Только если не хватает урона, до следующего этапа далеко и в G свободно хотя бы 30 Spirit, есть поиск до 20 Ex. База та же, от +2 и 130 Spirit.','Сохрани воинов и усиливай мага камнями. Если пришлось убрать спектра ради нового скипетра, верни старый. Не трать валюту второй раз на тот же бонус.','skills','Собрать умения'],
+ prism:['Щит с 62-го или обычный Prism с 65-го','С 65-го ищи любой обычный Prism Guardian до 110 Ex. У него от 10% всех стихий и 50 Spirit. Если снимаешь Window с руной, пропадут её 18% холода. На новом щите нужна отдельная руна, если холода не хватает.','Оставь Carrion Call. Фокус сохраняет 25% увеличения урона и 21% жизни приспешников. Не прибавляй 50 Spirit и отложи нагрудник.','helm','К шлему'],
+ helm:['Оставь урон или закрой стихии','Если защита уже в порядке, оставь Leer Cast до шлема с +2. Если защиты мало, временно выручит Goldrim. Сначала надень перчатки, затем проверь Dex и Int.','Сохрани нынешний шлем. Снимая Goldrim с руной, потеряешь минимум 25% огня, 25% холода и 43% молнии. Пересчитай по реальной вещи до оплаты.','stoic','К скипетру'],
+ stoic:['Сохрани бесплатных воинов','Если пока нет +3, посмотри Rattling Sceptre с +3 и 155 Spirit до 130 Ex. Воины останутся, Discipline не будет. Если уже есть +3, копи на +4.','Продолжай со своим Rattling. Не убирай поддержки воинов и не рассчитывай на Discipline. Валюту оставь на следующую попытку.','robe','К нагруднику'],
+ robe:['Когда выгоднее оставить броню','Если уже есть Prism Guardian, награда +40 Spirit и запас по стихиям, можно снизить порог до 180 ES при тех же 30 Spirit. До 65 Ex, на 70 ES ниже запасного поиска. Бери только при реальном приросте защиты.','Сохрани Enfolding Dawn. С ним остаются 100 Spirit, 12% всех стихий и обе руны, если они стоят. Без запаса Spirit и защиты эту покупку пропусти.','money','Проверить остаток']
+};
 const resDeltas={
- belt:[[7,0,15],[2,10,10]],boots:[[0,12,30],[0,6,24]],
- gloves:[[32,32,-16],[24,24,-16]],ring:[[21,22,3],[16,20,-3]],
- ring2:[[0,2,26],[-5,0,20]],prism:[[15,15,15],[12,12,12]]
+ belt:{main:[7,0,15],spare:[2,10,10]},
+ boots:{main:[0,12,30],spare:[0,6,24],alt:[20,-18,0],rune:[20,0,0]},
+ gloves:{main:[32,32,-16],spare:[24,24,-16],alt:[0,20,-16],rune:[0,20,2]},
+ ring:{main:[21,22,3],spare:[16,20,-3],alt:[11,-4,0],pair:[18,-4,-1]},
+ ring2:{main:[0,2,26],spare:[-5,0,20],alt:[0,-24,20]},
+ prism:{main:[15,15,15],spare:[12,12,12],ten:[10,10,10],alt:[10,10,10],rune:[10,28,10]},
+ helm:{alt:[25,25,25],rune:[25,25,43]}
 };
 const linkKey=id=>id==='ring2'?'ring':id;
 const cost=id=>guide.links[linkKey(id)][0];
-const count=items=>items.filter(([id])=>state.done[id]).length;
+const isTemporary=(id,mode)=>['helm','prism'].includes(id)&&['alt','rune'].includes(mode);
+function worn(id){return state.done[id]?(state.choice[id]||(state.spare[id]?'spare':'main')):'old'}
+function tradeButton(key,label){
+ const [limit,url]=guide.alternates[key];
+ return `<a href="${url}" class="alt extraLink" target="_blank" rel="noopener noreferrer nofollow">${label} · до ${limit} Ex ${icon('ext')}</a>`
+}
+function helper(id){
+ const [slot,name,base,req,rune,element,desc]=basics[id];
+ return `<div class="basic">
+ <div class="nameplate"><b>${slot} · ${name}</b><small>${req}</small></div>
+ <small>${base}</small><p>${desc}</p>
+ <div class="stats"><span class="${rune==='Storm'?'yellow':'blue'}">Greater ${rune} Rune · +18% ${element}</span></div>
+ ${tradeButton(id,name)}</div>`
+}
+const alternativeTitle={
+ boots:'Birth of Fury с руной',gloves:'Nightscale с руной',helm:'Goldrim с руной',
+ prism:'Window to Paradise с руной',ring:'Кольцо за 15 Ex',ring2:'Кольцо за 15 Ex'
+};
+function emptySearch(id){
+ const [title,info,keep,next,action]=backup[id];
+ const extras={ring:'15% огня + 23% молнии',ring2:'25% огня + 20% молнии',flask:'Transcendent',rattle:'Rattling · 130 Spirit',stoic:'Rattling · +3',robe:'Броня · 180 ES'};
+ const advance=['money','skills'].includes(next)?next:'slot-'+next;
+ return `<details class="fallback" id="help-${id}"><summary><span>Обе ссылки пустые?<small>${title}</small></span></summary><div class="inside">
+ <p>${info}</p>
+ ${id==='prism'?tradeButton('prism10','Prism · от 10%'):''}
+ ${basics[id]?helper(id):extras[id]?tradeButton(id,extras[id]):'<a href="#runes">Как поставить две руны →</a>'}
+ ${alternativeTitle[id]?`<div class="preview" data-preview="${id}"></div>`:''}
+ <div class="keep"><b>Можно ничего не покупать</b><p>${keep}</p></div>
+ ${id==='boots'||id==='ring'?'<a class="oldBootLink" href="#oldBoots">Как закрыть стихии со старыми сапогами →</a>':''}
+ ${id==='gloves'?'<label class="bonus"><input type="checkbox" data-extra="oldStorm"> В старых Mind Talons уже стоит Greater Storm Rune</label>':''}
+ <div class="directions"><a href="#${advance}">${action} →</a><a href="#backup">Комплект до 50 Ex</a></div>
+ </div></details>`
+}
+function picker(id,label){
+ const choices={old:'Оставил старое',main:'Основной вариант',spare:'Запасной вариант'};
+ if(id==='belt')Object.assign(choices,{main:'Редкий пояс',spare:'Midnight Braid'});
+ if(id==='prism')Object.assign(choices,{old:'Фокус Carrion Call',main:'Prism · от 15%',spare:'Prism · от 12%',ten:'Prism · от 10%'});
+ if(id==='helm')Object.assign(choices,{old:'Шлем Leer Cast',main:'Шлем +2 · 140 ES',spare:'Шлем +2 · 70 ES'});
+ if(basics[id]){
+  const [slot,name,base,req,rune,element]=basics[id];
+  choices.alt=name+' без руны';
+  choices.rune=name+' +18% '+element
+ }else if(id!=='belt'){
+  choices.alt={ring:'Огонь 15% + молния 23%',ring2:'Огонь 25% + молния 20%',flask:'Без штрафа к жизни',rattle:'Rattling · 130 Spirit',stoic:'Rattling · +3',robe:'Броня · 180 ES'}[id]
+ }
+ if(id==='ring')choices.pair='Огонь 22% + молния 22%';
+ return `<label class="equipped">Надето <select data-worn="${id}" aria-label="${label} · надето">${Object.entries(choices).map(([v,name])=>`<option value="${v}">${name}</option>`).join('')}</select></label>`
+}
+const complete=id=>state.done[id]&&!isTemporary(id,worn(id))&&!(id==='stoic'&&worn(id)==='alt');
+const count=items=>items.filter(([id])=>complete(id)).length;
 function card(row,i){
- let [id,label,old,v1,v2,v3,soft,note,v4]=row;
+ const [id,label,old,v1,v2,v3,soft,note,v4]=row;
  const [max,url,spare]=guide.links[linkKey(id)];
  const a=(href,cls,txt,limit=max)=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer nofollow" aria-label="${label} · ${txt}, до ${limit} Ex, новая вкладка">${txt} ${icon('ext')}</a>`;
  const chips=[v1,v2,v3,v4].filter(Boolean).map(x=>x.replace(/^(\d+) (огня|холода|молнии)$/, '+$1% $2')).map(x=>`<span class="${x.endsWith('огня')?'red':x.endsWith('холода')?'blue':x.endsWith('молнии')?'yellow':''}">${x}</span>`).join('');
- return `<article class="item" data-row="${id}"><div class="itemtop"><span class="itemicon">${icon(linkKey(id))}</span><div><h3>${i+1}. ${label}</h3><small>Вместо ${old}</small></div><strong class="cost">до ${max} Ex</strong></div>
+ return `<article class="item" id="slot-${id}" tabindex="-1" data-row="${id}"><div class="itemtop"><span class="itemicon">${icon(linkKey(id))}</span><div><h3>${i+1}. ${label}</h3><small>Вместо ${old}</small></div><strong class="cost">до ${max} Ex</strong></div>
  <div class="stats">${chips}</div>
  <p>${note}</p>
- <div class="actions">${a(url,'cta',id==='belt'?'Редкий · до 25 Ex':'На трейд')}${a(spare,'alt',id==='belt'?'Midnight Braid · до 3 Ex':'Если пусто',id==='belt'?3:max)}${!resDeltas[id]?'<label><input type="checkbox" data-done="'+id+'">Надето</label>':''}</div>
+ <div class="actions">${a(url,'cta',id==='belt'?'Редкий · до 25 Ex':'На трейд')}${a(spare,'alt',id==='belt'?'Midnight Braid · до 3 Ex':'Если пусто',id==='belt'?3:max)}</div>
  <small>Запасной поиск · ${soft}</small>
- ${resDeltas[id]?`<label class="equipped">Надето <select data-worn="${id}" aria-label="${label} · надето"><option value="old">Оставил старое</option><option value="main">${id==='belt'?'Редкий пояс':'Основной вариант'}</option><option value="spare">${id==='belt'?'Midnight Braid':'Запасной вариант'}</option></select></label>`:''}</article>`
+ ${emptySearch(id)}
+ ${picker(id,label)}
+ ${id==='prism'?'<div id="prismRune" hidden><label class="bonus"><input type="checkbox" data-extra="prismCold"> На Prism Guardian есть отдельная Greater Glacial Rune +18%</label></div>':''}
+ ${resDeltas[id]||id==='robe'?`<div class="readback" data-after="${id}"></div>`:''}
+ </article>`
 }
-function pct(i){
+function pct(i,override={}){
+ const use=id=>override[id]??worn(id);
  let x=[-1,8,1][i]+(state.extra.tattoos?5:0);
- for(const [id,ds] of Object.entries(resDeltas))if(state.done[id])x+=ds[state.spare[id]?1:0][i];
- if(state.done.robe)x-=12;
+ for(const [id,ds] of Object.entries(resDeltas))x+=ds[use(id)]?.[i]??0;
+ for(const [id,min] of [['helm',25],['prism',10]]){
+  if(isTemporary(id,use(id)))x+=Math.min(min===25?35:15,Math.max(min,Number(state.rolls[id])||min))-min;
+ }
+ if(use('robe')!=='old')x-=12;
  else if(state.extra.runes&&i!==1)x+=18;
+ if(use('gloves')==='old'&&i===2&&state.extra.oldStorm)x+=8;
+ if(['main','spare','ten'].includes(use('prism'))&&i===1&&state.extra.prismCold)x+=18;
  return x
 }
+function numbers(override){
+ const values=[0,1,2].map(i=>pct(i,override));
+ const str=values.map((v,i)=>`<span>${['Огонь','Холод','Молния'][i]} <b>${v}%</b></span>`).join('');
+ return `<div class="totals">${str}</div>`
+}
+function showKit(){
+ $('#oldRing').innerHTML=tradeButton('noBoots','Огонь и молния от 22%')+picker('ring','Старые сапоги · первое кольцо');
+ for(const el of $$('[data-roll]')){
+  const min=el.dataset.roll==='helm'?25:10;
+  el.innerHTML=seq(min===25?11:6,i=>`<option value="${min+i}">${min+i}%</option>`);
+  el.value=String(state.rolls[el.dataset.roll]||min)
+ }
+ $('#kitList').innerHTML=Object.entries(basics).map(([id,[slot]])=>`<div class="kitEntry">${helper(id)}${picker(id,'Комплект · '+slot)}</div>`).join('');
+}
+function updateEquipment(){
+ $$('[data-worn]').forEach(el=>{
+  const id=el.dataset.worn;
+  el.value=worn(id);
+  const card=el.closest('.item,.kitEntry,#oldRing');
+  card.classList.toggle('done',el.value!=='old')
+ });
+ for(const el of $$('[data-extra]'))el.checked=!!state.extra[el.dataset.extra];
+ $('#prismRune').hidden=!['main','spare','ten'].includes(worn('prism'));
+ $$('[data-after]').forEach(el=>{
+  const id=el.dataset.after,m=worn(id);
+  const before=m==='old';
+  let tip='';
+  if(id==='gloves'&&state.extra.oldStorm)tip=before?'В Mind Talons учтено ещё 8% молнии.':'Руна из Mind Talons больше не учитывается.';
+  if(isTemporary(id,m))tip='Временная замена. Оставь деньги на второй этап.';
+  if(id==='robe'&&!before)tip='Старые 12% и руны сняты. Новые бонусы проверь в C.';
+  el.innerHTML=`<small>${before?'Сейчас':'С учётом замены'} · без оберега</small>${numbers()}${tip?`<small>${tip}</small>`:''}`
+ });
+ for(const el of $$('[data-preview]')){
+  const id=el.dataset.preview;
+  const mode=basics[id]?'rune':'alt';
+  const title=worn(id)===mode?'Надето':'Если выбрать';
+  el.innerHTML=`<small>${title} · ${alternativeTitle[id]}</small>${numbers({[id]:mode})}`
+ }
+ const offer={boots:'rune',gloves:'rune',helm:'rune',prism:'rune'};
+ const missing=[];
+ if(state.done.robe)missing.push('Старая броня снята. Её бонус и руны исключены.');
+ else if(!state.extra.runes)missing.push('Пока без двух рун в нагруднике.');
+ if(!state.extra.tattoos)missing.push('Пока без татуировок.');
+ const reminder=missing.length?`<p class="pendingGear">${missing.join(' ')} <a href="#kitPrep">Сверить отметки ↑</a></p>`:'';
+ $('#oldForecast').innerHTML=`<b>Со старыми сапогами и новым кольцом 22 / 22</b>${numbers({...offer,boots:'old',ring:'pair'})}<small>Примерка с тремя остальными заменами, выбранными поясом, вторым кольцом, бронёй и наградами.</small>${reminder}`;
+ $('#kitForecast').innerHTML=`<b>Если надеть эти четыре вещи с рунами</b>${numbers(offer)}<small>Учитывает выбранные кольца, пояс, броню и татуировки. Примерка не меняет отметки.</small>${reminder}`;
+ $('#kitCurrent').innerHTML=`<b>Сейчас по твоим отметкам</b>${numbers()}<small>${[0,1,2].every(i=>pct(i)>=75)?'По расчёту хватает. Сверь C без оберега.':'До цели в 75% ещё есть недобор. Сверь C перед картой.'} ${mem?'':'Отметки сохраняются только до перезагрузки.'}</small>`;
+}
 function meter(rows,title,total){
- const n=count(rows), pending=rows.reduce((a,[id])=>a+(state.done[id]?0:cost(id)),0);
+ const n=count(rows), pending=rows.reduce((a,[id])=>a+(complete(id)?0:cost(id)),0);
  return `<div class="box progress"><div class="tally"><b>${title}</b><strong data-counter>${n} из ${rows.length}</strong></div>
  <div class="bar"><div style="width:${n*100/rows.length}%"></div></div>
- <p>На оставшиеся вещи <b>до ${pending} Ex</b></p><small>Весь список · ${total} Ex. Отмечай только надетое. Деньги не списываются.</small></div>`
+ <p>Оставшиеся поиски <b>до ${pending} Ex</b></p><small>Основной список · ${total} Ex. Необязательные покупки можно пропустить. Это сумма лимитов, а не остаток кошелька.</small></div>`
 }
 function update(){
- $$('[data-worn]').forEach(el=>{const id=el.dataset.worn;el.value=state.done[id]?(state.spare[id]?'spare':'main'):'old';el.closest('article').classList.toggle('done',!!state.done[id])});
- $$('[data-extra]').forEach(el=>{el.checked=!!state.extra[el.dataset.extra]});
- $$('[data-done]').forEach(el=>{el.checked=!!state.done[el.dataset.done];el.closest('article').classList.toggle('done',el.checked)});
+ updateEquipment();
  const res=['Огонь','Холод','Молния'].map((l,i)=>`<div class="res"><span>${l}</span><b>${pct(i)}%</b><div class="bar"><div style="width:${Math.min(100,Math.max(0,pct(i)*100/75))}%"></div></div></div>`).join('');
  $('#nowSide').innerHTML=`<div class="box defence"><p class="eyebrow">Оценка на картах</p><h3>Стихии без оберега</h3><div class="resgrid">${res}</div>
  <p aria-live="polite">${[0,1,2].every(i=>pct(i)>=75)?'<strong>По расчёту все стихии закрыты.</strong> Проверь в C.':'До 75% не хватает<br><strong>'+['огонь','холод','молния'].map((name,i)=>pct(i)<75?name+' '+(75-pct(i))+'%':'').filter(Boolean).join(' · ')+'</strong>'}</p>
- <p>${state.done.robe?'Нагрудник заменён, его 12% и руны исключены.':state.extra.runes?'Две руны учтены.':'Две руны пока не учтены.'} ${state.extra.tattoos?'Татуировки учтены.':'Татуировки пока не учтены.'} ${state.done.prism?'Щит учтён.':''}</p>
+ <p>${state.done.robe?'Нагрудник заменён, его 12% и руны исключены.':state.extra.runes?'Две руны учтены.':'Две руны пока не учтены.'} ${state.extra.tattoos?'Татуировки учтены.':'Татуировки пока не учтены.'} ${state.done.prism?(isTemporary('prism',worn('prism'))?'Window учтён без прибавки Spirit.':'Prism учтён.'):''}</p>
  <p>${state.done.belt?(state.spare.belt?'Midnight Braid учтён по 10%.':'Редкий пояс учтён по 15% огня и молнии.'):'В расчёте старый пояс.'}</p>
+ ${[0,1,2].every(i=>pct(i)>=75)?'<p><strong>Другие покупки ради стихий пока можно пропустить.</strong></p>':''}
+ ${state.done.ring&&state.done.gloves?'<p class="caution">Без дополнительных свойств сопротивление хаосу падает до 0%. Проверь C.</p>':''}
  <details><summary>Как посчитано</summary><div class="inside"><p>В профиле 9 / 18 / 36% при штрафе −50%. Из молнии вычтено 25% от временного Topaz Charm. Для запаса заложено ещё −10% к каждой стихии на картах.</p>
- <p>Индикаторы показывают минимумы по отмеченным заменам, включая потери старых вещей. Учитываются руны и татуировки, которые ты отметил, и щит из раздела «74–78». Для новой брони сопротивления считаются нулевыми. Не отмечай пропущенную замену как надетую, если сверяешь расчёт. В игре верь панели C без временных эффектов. Хаос может упасть с 12% до 0%. Добирай на свободных свойствах.</p></div></details></div>
+ <p>Индикаторы показывают минимумы по отмеченным заменам, включая потери старых вещей. Учитываются отмеченные руны, татуировки, замены из комплекта и щит из раздела «74–78». Значения выше 75% показывают запас до ограничения. Для новой брони сопротивления считаются нулевыми. Не отмечай пропущенную замену как надетую, если сверяешь расчёт. В игре верь панели C без временных эффектов. Хаос может упасть с 12% до 0%. Добирай на свободных свойствах.</p></div></details></div>
  ${meter(start,'Первая закупка',245)}<div class="box hint"><b>Проверь перед оплатой</b><p>Instant Buyout · Открывай ссылки вручную. Цены — потолки в Exalted Orb Equivalent. Наличие лотов не проверено.</p><p>Осмотри требования и сравни C и G в обоих Weapon Sets. Во втором на снимке нет оружия. Держи армию на I и не переключайся на пустой II. Проверь привязку при смене скипетра.</p><a href="#money">Что продать в сундуке →</a></div>`;
- $('#lateSide').innerHTML=meter(late,'Вторая закупка',800)+`<div class="box"><p class="eyebrow">Запас · 3 Divine</p><h3>≈ 1 035 Ex</h3><p class="tally"><span>Вещи</span><b>800 Ex</b></p><p class="tally"><span>Пятое гнездо</span><b>120 Ex</b></p><p class="tally"><span>Резерв</span><strong>≈ 115 Ex</strong></p><p>Сначала щит и шлем. Если хватает на всё, купи один Perfect Jeweller’s Orb для проверенного Vaal Guard с четырьмя гнёздами. Ориентир около 113 Ex.</p></div>
+ $('#lateSide').innerHTML=meter(late,'Вторая закупка',800)+`<div class="box"><p class="eyebrow">Запас · 3 Divine</p><h3>≈ 1 037 Ex</h3><p class="tally"><span>Вещи</span><b>800 Ex</b></p><p class="tally"><span>Пятое гнездо</span><b>120 Ex</b></p><p class="tally"><span>Резерв</span><strong>≈ 117 Ex</strong></p><p>Сначала щит и шлем. Если хватает на всё, купи один Perfect Jeweller’s Orb для проверенного Vaal Guard с четырьмя гнёздами. Ориентир около 112 Ex. Дороже 120 Ex или пусто — играй с четырьмя гнёздами.</p></div>
+ <div class="box"><b>Стихии с выбранными вещами</b>${numbers()}<p>Цель — не меньше 75% каждой стихии. Временные щит и шлем не закрывают покупки на 74–78.</p><a href="#backup">Посмотреть замены →</a></div>
  <div class="box"><b>Проверка после каждой замены</b><p>На панели C проверь 75% каждой стихии. В G проверь мага, гончую и число спектров. Не продавай старую вещь, пока новая сборка не работает. Все ссылки — поиск с лимитом, без проверки наличия.</p></div>`;
 }
+showKit();
 $('#startItems').innerHTML=start.map(card).join('');
 $('#lateItems').innerHTML=late.map(card).join('');
 document.addEventListener('change',e=>{
- const el=e.target,{worn,extra,done}=el.dataset;
- if(worn){state.done[worn]=el.value!=='old';state.spare[worn]=el.value==='spare'}
- else if(extra)state.extra[extra]=el.checked;
- else if(done)state.done[done]=el.checked;
+ const el=e.target,{worn:id,extra,roll}=el.dataset;
+ if(id){
+  state.done[id]=el.value!=='old';state.spare[id]=el.value==='spare';state.choice[id]=el.value;
+  if(id==='prism'&&!['main','spare','ten'].includes(el.value))state.extra.prismCold=false;
+ }else if(extra)state.extra[extra]=el.checked;
+ else if(roll)state.rolls[roll]=Number(el.value);
  else return;
  save();update()
 });
@@ -222,22 +357,46 @@ $$('[data-step]').forEach((b,i)=>b.onclick=()=>{overview=false;step(i);$('#mapca
 $('#wallet').innerHTML=`<h3>Сколько ещё копить</h3><p>Введи, что осталось <b>после</b> старта. Расчёт по курсу на 28 декабря, без учёта комиссии золотом.</p>
 <div class="fields">${num('div','Divine',3,10000)}${num('chaos','Chaos',0,100000)}${num('ex','Exalted',0,1000000)}</div><div id="walletResult" aria-live="polite"></div>`;
 function wallet(){
- let funds=Math.round(345.1*read('div')+345.1/20.74*read('chaos')+read('ex')),goal=1035;
+ let funds=Math.round(345.781*read('div')+17.002*read('chaos')+read('ex')),goal=1037;
  $('#walletResult').innerHTML=`<strong>≈ ${funds} Ex</strong> · ${funds>=goal?'На всю вторую закупку и резерв хватает.':'До цели в 3 Divine ещё ≈ '+(goal-funds)+' Ex.'}`
 }
 $$('#wallet input').forEach(e=>e.oninput=wallet);wallet();
 const eco='https://poe.ninja/poe2/economy/conquerorsofwraeclast/';
-$('#sources').innerHTML=`<p>28 декабря 2026, около 14:12 по Киеву. 1 Divine ≈ 345,1 Exalted ≈ 20,74 Chaos. 1 Chaos ≈ 16,64 Exalted. В ссылках указан максимум в эквиваленте Exalted, валюта лота может отличаться. Открывай сам и проверь цену перед оплатой.</p>
-<p>На 14:13 по Киеву по сводке poe.ninja для Midnight Braid на базе Linen Belt ориентир около 1 Ex по всем вариантам. Это не число доступных сейчас лотов. Для редких вещей заданы пределы расходов. Это не оценка конкретных лотов. Сводки уникальных предметов не учитывают точные свойства. Снимок 62-го уровня около 13:13 по Киеву. При проверке в 14:14 обе отметки poe.ninja (Last fetched from API и changes detected) показывали «1 час назад». Доступен только Live, кнопки обновления нет. Импорт файлов и работа сборки в игре не проверены.</p><div class="references">${[
- ['Руны · эффекты','https://poe2db.tw/us/Rune'],['Руны · цены',eco+'runes'],['Midnight Braid',eco+'unique-accessories/midnight-braid-linen-belt'],['Валюта',eco+'currency'],['Камни',eco+'uncut-gems'],['Обычный Prism Guardian',eco+'unique-armours/prism-guardian-intricate-crest-shield'],['Самоцветы',eco+'unique-jewels'],['Материалы','https://poe2economy.com/economy/conquerors-of-wraeclast/forgemarks/'],
+$('#sources').innerHTML=`<p>28 декабря 2026, 14:45 по Киеву. 1 Divine ≈ 345,78 Exalted ≈ 20,34 Chaos. 1 Chaos ≈ 17 Exalted. В ссылках указан максимум в эквиваленте Exalted, валюта лота может отличаться. Открывай сам и проверь цену перед оплатой.</p>
+<p>По сводке poe.ninja на 14:45 обычные Birth of Fury, Nightscale и Window to Paradise стоили примерно по 1 Ex, Goldrim — около 14,5 Ex. Greater Desert и Glacial — по 0,7 Ex, Storm — 0,89 Ex, Artificer’s Orb — 0,78 Ex за штуку. Это ориентиры по лиге без проверки конкретной версии лота.</p>
+<p>На 14:13 по Киеву по сводке poe.ninja для Midnight Braid на базе Linen Belt ориентир около 1 Ex по всем вариантам. Это не число доступных сейчас лотов. Для редких вещей заданы пределы расходов. Это не оценка конкретных лотов. Сводки уникальных предметов не учитывают точные свойства. Снимок 62-го уровня около 13:13 по Киеву. При проверке в 14:39 обе отметки poe.ninja (Last fetched from API и changes detected) показывали «1 час назад». Доступен только Live, кнопки обновления нет. Импорт файлов и работа сборки в игре не проверены.</p><div class="references">${[
+ ['Руны · эффекты','https://poe2db.tw/us/Rune'],['Кольца','https://poe2db.tw/us/Rings'],['Гнёзда','https://poe2db.tw/us/Artificers_Orb'],['Цены брони',eco+'unique-armours'],...['Stone Greaves','Pauascale Gloves','Felt Cap','Barricade Tower Shield','Intricate Crest Shield'].map(n=>[n,'https://poe2db.tw/us/'+n.replaceAll(' ','_')]),['Руны · цены',eco+'runes'],['Midnight Braid',eco+'unique-accessories/midnight-braid-linen-belt'],['Валюта',eco+'currency'],['Камни',eco+'uncut-gems'],['Обычный Prism Guardian',eco+'unique-armours/prism-guardian-intricate-crest-shield'],['Самоцветы',eco+'unique-jewels'],['Материалы','https://poe2economy.com/economy/conquerors-of-wraeclast/forgemarks/'],
  ['Прокачка AaronActionRPG','https://mobalytics.gg/poe-2/builds/aaron-action-rpg-minion-infernalist-levelling'],['Награды кампании','https://aelegionbuilds.com/tools/permanent-buffs/'],['Дерево PoB 1.0','https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/dev/src/TreeData/1_0'],['Build Planner · GGG','https://www.pathofexile.com/developer/docs/game#build-planner'],...['Demon Magus','Raging Spirits','Vaal Guard','Blasphemy','Prism Guardian','Topaz Charm','Skeletal Cleric','Pain Offering'].map(n=>[n,'https://poe2db.tw/us/'+n.replaceAll(' ','_')])
 ].map(([n,u])=>`<a target="_blank" rel="noreferrer" href="${u}">${n} ↗</a>`).join('')}</div>`;
 function view(jump){
- const section=['now','skills','tree','later','money'].find(s=>'#'+s===location.hash)||'now';
+ const id=location.hash.slice(1);
+ const card=[...start,...late].find(([key])=>id==='slot-'+key||id==='help-'+key);
+ const detail=['backup','runes','rewards','oldBoots','kitPrep','kitList'].includes(id)||!!card;
+ const section=card&&late.includes(card)?'later':['skills','tree','later','money'].includes(id)?id:'now';
  $$('main>section').forEach(p=>p.hidden=p.id!==section);
  $$('#nav a').forEach(a=>{if(a.hash==='#'+section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(jump){$('#guide').focus({preventScroll:true});scrollTo(0,Math.max(0,$('header').offsetHeight-3))}
+ if(detail){
+  if(['oldBoots','kitPrep','kitList'].includes(id))$('#backup').open=true;
+  const target=document.getElementById(id);
+  if(target.tagName==='DETAILS')target.open=true;
+  const focus=target.querySelector(':scope > summary')||target;
+  focus.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'})
+ }else if(jump){
+  $('#guide').focus({preventScroll:true});scrollTo(0,Math.max(0,$('header').offsetHeight-3))
+ }
 }
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]');
+ if(link&&link.hash===location.hash&&link.hash!=='#guide'&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&!e.altKey){
+  e.preventDefault();view(true)
+ }
+});
 $$('[data-jump]').forEach(button=>button.onclick=()=>{const target=$('#'+button.dataset.jump);target.focus({preventScroll:true});target.scrollIntoView({block:'start'})});
 $('#seeSources').onclick=()=>{document.querySelector('#sources').parentElement.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#sources').scrollIntoView({block:'center'})))};
-window.addEventListener('hashchange',()=>view(true));view(!!location.hash);
+window.addEventListener('hashchange',()=>view(true));
+if(/^#(help-|slot-|backup$|oldBoots$|rewards$|runes$|kitPrep$|kitList$)/.test(location.hash)){
+ history.scrollRestoration='manual';
+ window.addEventListener('pageshow',()=>view(true),{once:true})
+}
+view(!!location.hash);
